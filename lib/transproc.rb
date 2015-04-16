@@ -74,7 +74,11 @@ end
 # @api public
 def Transproc(fn, *args)
   case fn
-  when Proc then Transproc::Function.new(fn, args: args)
-  when Symbol then Transproc::Function.new(Transproc[fn], args: args)
+  when Proc, Method
+    Transproc::Function.new(fn, args: args)
+  when Transproc::Function, Transproc::Function::Composite
+    fn
+  when Symbol
+    Transproc(Transproc[fn], *args)
   end
 end

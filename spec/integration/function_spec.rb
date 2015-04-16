@@ -52,5 +52,23 @@ describe "Transproc::Function" do
         ]
       )
     end
+
+    it "composes procs, symbols"do
+      f = Transproc(:to_string)
+      f >>= p = proc { |value| value * 2 }
+      f >>= :to_symbol
+
+      expect(f[:you]).to eql(:"youyou")
+
+      expect(f.to_ast).to eql([
+        :to_string, [],
+        [
+          p, [],
+        ],
+        [
+          :to_symbol, [],
+        ],
+      ])
+    end
   end
 end

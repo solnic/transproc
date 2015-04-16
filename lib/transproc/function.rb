@@ -40,7 +40,7 @@ module Transproc
 
     # Compose this function with another function or a proc
     #
-    # @param [Proc,Function]
+    # @param [Symbol,Proc,Function]
     #
     # @return [Composite]
     #
@@ -48,7 +48,7 @@ module Transproc
     #
     # @api public
     def compose(other)
-      Composite.new(self, right: other)
+      Composite.new(self, other)
     end
     alias_method :+, :compose
     alias_method :>>, :compose
@@ -66,8 +66,8 @@ module Transproc
     # Composition of two functions
     #
     # @api private
-    class Composite < Function
-      alias_method :left, :fn
+    class Composite
+      attr_reader :left
 
       # @return [Proc]
       #
@@ -75,9 +75,8 @@ module Transproc
       attr_reader :right
 
       # @api private
-      def initialize(fn, options = {})
-        super
-        @right = options.fetch(:right)
+      def initialize(left, right)
+        @left, @right = Transproc(left), Transproc(right)
       end
 
       # Call right side with the result from the left side
@@ -96,7 +95,7 @@ module Transproc
       #
       # @api public
       def compose(other)
-        Composite.new(self, right: other)
+        Composite.new(self, other)
       end
       alias_method :+, :compose
       alias_method :>>, :compose
