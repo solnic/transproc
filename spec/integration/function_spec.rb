@@ -52,5 +52,22 @@ describe "Transproc::Function" do
         ]
       )
     end
+
+    it "composes registered functions" do
+      Transproc.register(:user_names, t(:symbolize_keys) + t(:rename_keys, user_name: :name))
+
+      f = Transproc(:user_names)
+
+      expect(f['user_name' => 'Jane']).to eql(name: 'Jane')
+
+      expect(f.to_ast).to eql(
+        [
+          :symbolize_keys, [],
+          [
+            :rename_keys, [ user_name: :name ]
+          ]
+        ]
+      )
+    end
   end
 end

@@ -59,8 +59,16 @@ module Transproc
     #
     # @api public
     def to_ast
-      identifier = Proc === fn ? fn : fn.name
-      [identifier, args]
+      if fn.respond_to?(:to_ast)
+        fn.to_ast
+      else
+        [identifier, args]
+      end
+    end
+
+    # @api private
+    def identifier
+      fn.respond_to?(:name) ? fn.name : fn
     end
 
     # Composition of two functions
