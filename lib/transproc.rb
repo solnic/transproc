@@ -76,8 +76,14 @@ def Transproc(fn, *args)
   case fn
   when Proc, Method
     Transproc::Function.new(fn, args: args)
-  when Transproc::Function, Transproc::Function::Composite
+  when Transproc::Function::Composite
     fn
+  when Transproc::Function
+    if args.any?
+      Transproc::Function.new(fn, args: args)
+    else
+      fn
+    end
   when Symbol
     Transproc(Transproc[fn], *args)
   end
