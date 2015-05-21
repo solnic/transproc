@@ -13,7 +13,7 @@ describe Transproc::ArrayTransformations do
 
       input = original
 
-      output = ['Alice', 'Bob', nil]
+      output = %w(Alice Bob)
 
       expect(extract_key[input]).to eql(output)
       expect(input).to eql(original)
@@ -30,10 +30,9 @@ describe Transproc::ArrayTransformations do
         { 'role' => 'listener' }
       ]
 
-      output = ['Alice', 'Bob', nil]
+      output = %w(Alice Bob)
 
-      extract_key[input]
-
+      expect(extract_key[input]).to eql(output)
       expect(input).to eql(output)
     end
   end
