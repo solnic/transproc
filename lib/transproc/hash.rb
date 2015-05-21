@@ -293,7 +293,7 @@ module Transproc
     #   Transproc(:fold, :tasks, :title)[source]
     #   # => { name: "Jane", tasks: ["be nice", "sleep well"] }
     #   Transproc(:fold, :tasks, :priority)[source]
-    #   # => { name: "Jane", tasks: [1, nil] }
+    #   # => { name: "Jane", tasks: [1] }
     #
     # @param [Hash]
     #
