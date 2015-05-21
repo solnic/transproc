@@ -173,7 +173,9 @@ module Transproc
     #
     # @api public
     def extract_key!(array, key)
-      map_array!(array, -> v { v[key] })
+      map_array!(array, -> v { v[key] }).compact!
+
+      array
     end
   end
 end
