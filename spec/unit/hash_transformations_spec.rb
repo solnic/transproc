@@ -412,5 +412,13 @@ describe Transproc::HashTransformations do
       split = t(:split, :tasks, [:absent])
       expect(split[input]).to eql [input]
     end
+
+    it 'ignores empty array' do
+      input = { name: 'Joe', tasks: [] }
+
+      split = t(:split, :tasks, [:title])
+
+      expect(split[input]).to eql [{ name: 'Joe' }]
+    end
   end
 end

@@ -341,7 +341,9 @@ module Transproc
     #
     # @api public
     def split(hash, key, keys)
-      list = hash.fetch(key, [{}])
+      list = Array(hash[key])
+      return [hash.reject { |k, _| k == key }] if list.empty?
+
       group_by = list.flat_map(&:keys).uniq - keys
       list = ArrayTransformations.group(list, key, group_by) if group_by.any?
       clone = -> item { item.merge(reject_keys(hash, [key])) }
