@@ -51,5 +51,35 @@ module Transproc
     def is(value, type, fn)
       guard(value, -> v { v.is_a?(type) }, fn)
     end
+
+    # If the predicate is true for value, returns value,
+    # otherwise returns default.
+    #
+    # Raises [TypeError] if default doesn't match a predicate
+    #
+    # @example
+    #   predicate = lambda do |value|
+    #     value.is_a?(::Array) && value.map(&:class).compact == [::Hash]
+    #   end
+    #   fn = t(:maybe, predicate, [{}])
+    #   fn[:foo]                  # => [{}]
+    #   fn[[:foo]]                # => [{}]
+    #   fn[[{ foo: :FOO }]]       # => [{ foo: :FOO }]
+    #   fn[[{ foo: :FOO }, :bar]] # => [{}]
+    #
+    # @param [Object] value
+    # @param [Proc] predicate The proc to check the value
+    # @param [Object] transformer Either the default value or transformer
+    #
+    # @return [Type]
+    #
+    # @raise [TypeError] if default doesn't match the predicate
+    #
+    def maybe(value, predicate, transformer)
+      return value   if predicate.call(value)
+      default = transformer.is_a?(Proc) ? transformer.call(value) : transformer
+      return default if predicate.call(default)
+      raise "Default value #{default.inspect} doesn't match the predicate"
+    end
   end
 end
