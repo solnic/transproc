@@ -4,7 +4,9 @@ gemspec
 
 group :test do
   gem 'equalizer'
-  gem 'codeclimate-test-reporter', require: nil
+  gem 'codeclimate-test-reporter', require: false
+  gem 'simplecov', require: false
+
 
   if RUBY_VERSION >= '2.1'
     gem 'anima'
