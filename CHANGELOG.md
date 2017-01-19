@@ -4,6 +4,7 @@
 
 * Add support of custom `Transproc::Registry` to `Transproc::Transformer` (Kukunin)
 * Add `Transproc::Transformer.t` DSL method to access transformations (Kukunin)
+* `try_unwrap` transformation, which works with `nil` or absent values (Kukunin)
 
 [Compare v0.4.2...master](https://github.com/solnic/transproc/compare/v0.4.2...master)
 
