@@ -8,17 +8,17 @@ module Transproc
           groups = group_nodes(nodes, mappings)
 
           root.map do |element|
-            element.merge(element_groups(element, groups, mappings))
+            element.dup.tap { |copy| add_groups_to_element(copy, groups, mappings) }
           end
         end
 
         private
 
-        def element_groups(element, groups, mappings)
-          groups.each_with_index.each_with_object({}) do |(candidates, index), hash|
+        def add_groups_to_element(element, groups, mappings)
+          groups.each_with_index do |candidates, index|
             mapping = mappings[index]
             resource_key = mapping[0]
-            hash[resource_key] = element_candidates(element, candidates, mapping[1].keys)
+            element[resource_key] = element_candidates(element, candidates, mapping[1].keys)
           end
         end
 
