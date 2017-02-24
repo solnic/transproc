@@ -5,7 +5,7 @@ require 'byebug'
 require 'pathname'
 
 combine_slow = Transproc::ArrayTransformations[
-  :combine_slow,
+  :combine,
   [
     [
       :item, {:item_id=>:id}, [
@@ -18,7 +18,7 @@ combine_slow = Transproc::ArrayTransformations[
 ]
 
 combine_fast = Transproc::ArrayTransformations[
-  :combine,
+  :combine_fast,
   [
     [
       :item, {:item_id=>:id}, [
