@@ -1,5 +1,6 @@
 require 'transproc/coercions'
 require 'transproc/hash'
+require 'fast_combine'
 
 module Transproc
   # Transformation functions for Array objects
@@ -118,9 +119,13 @@ module Transproc
       array.flat_map { |item| HashTransformations.split(item, key, keys) }
     end
 
+    def self.combine(array, mappings)
+      FastCombine.combine(array, mappings)
+    end
+
     CACHE = Hash.new { |h, k| h[k] = {} }
 
-    def self.combine(array, mappings, cache = CACHE.dup)
+    def self.combine_slow(array, mappings, cache = CACHE.dup)
       root, groups = array
 
       root.map do |parent|
