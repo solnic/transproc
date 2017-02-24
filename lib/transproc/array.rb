@@ -1,6 +1,5 @@
 require 'transproc/coercions'
 require 'transproc/hash'
-require 'fast_combine'
 require 'transproc/array/combine'
 
 module Transproc
@@ -118,10 +117,6 @@ module Transproc
     # @api public
     def self.ungroup(array, key, keys)
       array.flat_map { |item| HashTransformations.split(item, key, keys) }
-    end
-
-    def self.combine_fast(array, mappings)
-      FastCombine.combine(array, mappings)
     end
 
     def self.combine(array, mappings)
