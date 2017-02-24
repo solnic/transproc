@@ -142,7 +142,7 @@ module Transproc
             if data.size == 2
               candidates
             else
-              combine(candidates, data[2])
+              combine_slow(candidates, data[2])
             end
 
           child_keys = keys.size > 1 ? keys.values : keys.values[0]

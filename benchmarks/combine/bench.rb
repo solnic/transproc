@@ -4,7 +4,7 @@ require 'yaml'
 require 'byebug'
 require 'pathname'
 
-combine_slow = Transproc[
+combine_slow = Transproc::ArrayTransformations[
   :combine_slow,
   [
     [
@@ -17,7 +17,7 @@ combine_slow = Transproc[
   ]
 ]
 
-combine_fast = Transproc[
+combine_fast = Transproc::ArrayTransformations[
   :combine,
   [
     [
