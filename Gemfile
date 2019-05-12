@@ -9,7 +9,7 @@ group :test do
 
   platform :mri do
     if RUBY_VERSION >= '2.5'
-      gem 'mutant', github: 'mbj/mutant', branch: 'master'
+      gem 'mutant'
       gem 'mutant-rspec'
     end
 
